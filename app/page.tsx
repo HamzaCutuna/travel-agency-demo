@@ -17,9 +17,9 @@ export default function HomePage() {
       <main>
         <HeroSection />
         {/* <TravelGlobe /> */}
-        <AboutUs />
-        <LatestOffers />
         <Testimonials />
+        <LatestOffers />
+        <AboutUs />
         <LatestBlogArticle />
         
         {/* CTA Section */}

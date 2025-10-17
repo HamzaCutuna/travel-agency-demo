@@ -12,7 +12,7 @@ import Image from 'next/image';
 
 export function AboutUs() {
   return (
-    <section className="pt-28 pb-24 bg-gradient-to-b from-[#ffffff] to-[#fdfdfd] relative overflow-hidden">
+    <section className="pt-28 pb-24 bg-gradient-to-b from-[#f9fafb] via-[#fafafa] to-[#ffffff] relative overflow-hidden shadow-[0_-4px_24px_rgba(0,0,0,0.03)]">
       {/* Background Pattern */}
       <div className="absolute inset-0 opacity-5">
         <div className="absolute inset-0" style={{
