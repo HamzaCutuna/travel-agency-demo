@@ -29,7 +29,7 @@ export default function LoginPage() {
     const { error } = await signIn(email, password);
     
     if (error) {
-      setError('Neispravni podaci za prijavu');
+      setError(error.message);
     } else {
       router.push('/');
     }
@@ -62,6 +62,9 @@ export default function LoginPage() {
         className="w-full max-w-md"
       >
         <Card className="shadow-2xl border-0 bg-white/80 backdrop-blur-sm">
+          <div className="mx-6 mt-6 p-3 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 text-sm text-center">
+            Prijava nije dostupna u demo verziji. Stranica je samo za prikaz.
+          </div>
           <CardHeader className="text-center pb-8">
             <motion.div
               initial={{ scale: 0.8 }}

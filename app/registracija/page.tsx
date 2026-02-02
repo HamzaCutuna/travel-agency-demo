@@ -45,7 +45,7 @@ export default function RegisterPage() {
     const { error } = await signUp(email, password, name);
     
     if (error) {
-      setError('Greška pri registraciji. Email možda već postoji.');
+      setError(error.message);
     } else {
       setSuccess(true);
       setTimeout(() => {
@@ -133,6 +133,9 @@ export default function RegisterPage() {
         className="w-full max-w-md"
       >
         <Card className="shadow-2xl border-0 bg-white/80 backdrop-blur-sm">
+          <div className="mx-6 mt-6 p-3 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 text-sm text-center">
+            Registracija nije dostupna u demo verziji. Stranica je samo za prikaz.
+          </div>
           <CardHeader className="text-center pb-8">
             <motion.div
               initial={{ scale: 0.8 }}

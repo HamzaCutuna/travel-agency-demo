@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { supabase } from '@/lib/supabase';
 
+/**
+ * Demo API: returns mock data. No Supabase/backend in this demo.
+ */
 export async function GET(request: NextRequest) {
   try {
     const { searchParams } = new URL(request.url);
@@ -13,17 +15,8 @@ export async function GET(request: NextRequest) {
       );
     }
 
-    // Fetch offers for the specified city (case-insensitive)
-    const { data: offers, error } = await supabase
-      .from('offers')
-      .select('*')
-      .ilike('destination', `%${city}%`)
-      .order('price_bam', { ascending: true });
-
-    if (error) {
-      throw error;
-    }
-
+    // Demo: return empty list (no backend). Replace with real Supabase when deploying with env vars.
+    const offers: unknown[] = [];
     return NextResponse.json(offers);
   } catch (error) {
     console.error('Error fetching offers:', error);
