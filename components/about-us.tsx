@@ -32,11 +32,12 @@ export function AboutUs() {
           >
             <div className="relative h-[300px] md:h-[400px] lg:h-[600px] rounded-2xl overflow-hidden shadow-2xl">
               <Image
-                src="/images/about-us/travel-team.jpg"
-                alt="Elle Travel team - vaš putnički partner"
+                src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=1200"
+                alt="Putovanje - vaš putnički partner"
                 fill
                 className="object-cover"
                 priority
+                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 600px"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
               
@@ -68,9 +69,9 @@ export function AboutUs() {
 
             {/* Description */}
             <p className="text-lg text-gray-600 leading-relaxed">
-              U Elle Travel agenciji spajamo lokalno znanje sa globalnim standardima kvaliteta. 
-              Svako putovanje nastaje pažljivim planiranjem, personalizovanim pristupom i 
-              posvećenošću koja osigurava nezaboravna iskustva.
+              Spajamo iskustvo sa pažljivim planiranjem i personalizovanim pristupom. 
+              Svako putovanje nastaje s posvećenošću koja osigurava nezaboravna iskustva 
+              za naše putnike.
             </p>
 
           

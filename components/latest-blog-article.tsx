@@ -50,7 +50,7 @@ export function LatestBlogArticle() {
           transition={{ duration: 0.8, delay: 0.2 }}
           viewport={{ once: true }}
         >
-          <Card className="max-w-4xl mx-auto bg-white/90 backdrop-blur-sm border-0 shadow-2xl overflow-hidden p-0">
+          <Card className="max-w-4xl mx-auto bg-white/95 backdrop-blur-sm border-0 shadow-2xl hover:shadow-3xl transition-all duration-500 overflow-hidden p-0 group">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-0">
                {/* Article Image */}
                <div className="relative h-64 lg:h-full min-h-[300px] overflow-hidden">
@@ -58,10 +58,10 @@ export function LatestBlogArticle() {
                    src="/images/blog/savjeti-za-pakiranje.jpg"
                    alt="Savjeti za pametno pakiranje stvari za putovanje"
                    fill
-                   className="object-cover"
+                   className="object-cover group-hover:scale-105 transition-transform duration-700"
                  />
-                 <div className="absolute inset-0 bg-gradient-to-r from-orange-500/20 to-transparent" />
-                 <Badge className="absolute top-4 left-4 bg-gradient-to-r from-orange-500 to-amber-500 text-white border-0">
+                 <div className="absolute inset-0 bg-gradient-to-r from-orange-500/20 to-transparent group-hover:from-orange-500/30 transition-all duration-500" />
+                 <Badge className="absolute top-4 left-4 bg-gradient-to-r from-orange-500 to-amber-500 text-white border-0 shadow-lg">
                    <TagIcon className="w-3 h-3 mr-1" />
                    Savjeti za putovanje
                  </Badge>
@@ -103,11 +103,11 @@ export function LatestBlogArticle() {
 
                 <Button 
                   asChild
-                  className="bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-700 hover:to-amber-700 text-white font-semibold"
+                  className="bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-700 hover:to-amber-700 text-white font-semibold shadow-lg hover:shadow-xl transition-all duration-300 group"
                 >
-                  <Link href="/blog/savjeti-pakiranje-putovanje">
+                  <Link href="/blog/savjeti-pakiranje-putovanje" className="flex items-center">
                     Pročitaj čitav članak
-                    <ArrowRightIcon className="w-4 h-4 ml-2" />
+                    <ArrowRightIcon className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform duration-300" />
                   </Link>
                 </Button>
               </div>

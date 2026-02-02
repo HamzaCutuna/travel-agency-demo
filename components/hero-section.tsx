@@ -2,11 +2,9 @@
 
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
+import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
 import { MagnifyingGlassIcon } from '@heroicons/react/24/outline';
-import Image from 'next/image';
-import { LocationPicker } from '@/components/location-picker';
 
 const heroImages = [
   {
@@ -32,19 +30,11 @@ const heroImages = [
 ];
 
 export function HeroSection() {
-  const [selectedLocation, setSelectedLocation] = useState('');
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
 
-  const handleLocationSelect = (location: string) => {
-    setSelectedLocation(location);
-    console.log('Selected location:', location);
-  };
-
   const handleSearch = () => {
-    if (selectedLocation) {
-      console.log('Searching for:', selectedLocation);
-      // TODO: Implement search functionality
-    }
+    console.log('Searching for offers');
+    // TODO: Implement search functionality
   };
 
   // Auto-rotate images
@@ -74,8 +64,7 @@ export function HeroSection() {
               className="w-full h-full bg-cover bg-center bg-no-repeat"
               style={{ backgroundImage: `url(${image.url})` }}
             />
-            <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/30 to-transparent" />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/60" />
           </motion.div>
         ))}
       </div>
@@ -121,53 +110,45 @@ export function HeroSection() {
             transition={{ duration: 0.8, delay: 0.2 }}
           >
             
-            <h1 className="text-6xl md:text-7xl font-bold leading-tight font-serif">
-              <span className="text-white">Pronađite</span>
+            <h1 className="text-5xl md:text-6xl font-bold leading-tight font-serif">
+              <span className="text-white">Vaš partner za</span>
               <br />
               <span className="bg-gradient-to-r from-orange-300 via-amber-300 to-yellow-300 bg-clip-text text-transparent">
-                idealno putovanje
+                nezaboravna putovanja
               </span>
             </h1>
             
-            <p className="text-xl md:text-2xl text-white/90 max-w-3xl mx-auto leading-relaxed font-light">
-              Otkrijte svijet kroz nezaboravna iskustva. Od magičnog Istanbula do 
-              romantičnog Pariza - vaša avantura počinje ovdje.
+            <p className="text-lg md:text-xl text-white/90 max-w-2xl mx-auto leading-relaxed font-light">
+              Vaš partner za putovanja · Iskustvo i podrška 24/7
             </p>
           </motion.div>
 
-          {/* Search Widget */}
+          {/* Action Buttons */}
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.4 }}
+            className="flex flex-col sm:flex-row gap-4 justify-center items-center"
           >
-            <Card className="max-w-2xl mx-auto bg-white/95 border-white/20 shadow-2xl">
-              <CardContent className="p-8">
-                <div className="space-y-6">
-                  {/* Location Input */}
-                  <div>
-                    <label className="text-sm font-semibold text-gray-700 flex items-center mb-3">
-                      Destinacija
-                    </label>
-                    <LocationPicker
-                      onLocationSelect={handleLocationSelect}
-                      placeholder="Odaberite destinaciju"
-                    />
-                  </div>
-
-                  {/* Search Button */}
-                  <Button 
-                    onClick={handleSearch}
-                    disabled={!selectedLocation}
-                    className="w-full h-14 bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-700 hover:to-amber-700 text-white font-semibold shadow-lg hover:shadow-xl transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
-                    size="lg"
-                  >
-                    <MagnifyingGlassIcon className="w-5 h-5 mr-2" />
-                    Pretraži ponude
-                  </Button>
-                </div>
-              </CardContent>
-            </Card>
+            <Button 
+              onClick={handleSearch}
+              className="px-8 py-4 bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-700 hover:to-amber-700 text-white font-semibold rounded-xl shadow-lg hover:shadow-xl transition-all duration-300"
+              size="lg"
+            >
+              <MagnifyingGlassIcon className="w-5 h-5 mr-2" />
+              Pretraži ponude
+            </Button>
+            
+            <Button 
+              variant="outline"
+              className="px-8 py-4 bg-white/10 backdrop-blur-sm border-white/30 text-white hover:bg-white/20 hover:border-white/50 font-semibold rounded-xl shadow-lg hover:shadow-xl transition-all duration-300"
+              size="lg"
+              asChild
+            >
+              <Link href="/kontakt">
+                Kontaktiraj nas
+              </Link>
+            </Button>
           </motion.div>
 
           {/* Stats - Hidden on mobile */}

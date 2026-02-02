@@ -13,12 +13,8 @@ import {
   HeartIcon
 } from '@heroicons/react/24/outline';
 import { 
-  FaWhatsapp, 
-  FaViber, 
   FaFacebook, 
-  FaInstagram, 
-  FaTelegram,
-  FaEnvelope
+  FaInstagram,
 } from 'react-icons/fa';
 
 const footerLinks = {
@@ -55,83 +51,41 @@ export function Footer() {
       <div className="relative z-10">
         {/* Main Footer Content */}
         <div className="container mx-auto px-4 py-16">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12">
-            {/* Company Info */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
+            {/* Company Info - Left */}
             <motion.div 
-              className="lg:col-span-2 space-y-6"
+              className="lg:col-span-1 space-y-6"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
               viewport={{ once: true }}
             >
-              <div className="flex items-center space-x-3">
-                <div>
-                      <h3 className="text-2xl font-bold bg-gradient-to-r from-orange-300 to-amber-300 bg-clip-text text-transparent font-serif">
-                    Elle Travel
-                  </h3>
-                  
-                </div>
-              </div>
-              
-              <p className="text-gray-300 leading-relaxed max-w-md">
-                Vaš pouzdani putnički partner od 2004. godine, kreirajući nezaboravna putovanja prilagođena samo vama.
-              </p>
-
-              {/* Contact Info */}
               <div className="space-y-4">
-                <div className="flex items-center space-x-3 text-gray-300">
-                      <PhoneIcon className="w-5 h-5 text-orange-300" />
-                  <span className="font-medium">+387 61 186 200</span>
+                <div>
+                  <h3 className="text-2xl font-bold bg-gradient-to-r from-orange-300 to-amber-300 bg-clip-text text-transparent font-serif">
+                    Demo Travel
+                  </h3>
+                  <div className="text-orange-300 text-sm font-medium mt-1">Turistička agencija</div>
                 </div>
-                <div className="flex items-center space-x-3 text-gray-300">
-                  <EnvelopeIcon className="w-5 h-5 text-orange-300" />
-                  <span className="font-medium">info@elletravel.ba</span>
+                
+                <div className="space-y-3">
+                  <div className="flex items-center space-x-3 text-gray-300">
+                    <MapPinIcon className="w-5 h-5 text-orange-300" />
+                    <span className="font-medium">Bosna i Hercegovina</span>
+                  </div>
+                  <div className="flex items-center space-x-3 text-gray-300">
+                    <PhoneIcon className="w-5 h-5 text-orange-300" />
+                    <span className="font-medium">+387 61 234 567</span>
+                  </div>
+                  <div className="flex items-center space-x-3 text-gray-300">
+                    <EnvelopeIcon className="w-5 h-5 text-orange-300" />
+                    <span className="font-medium">info@demotravel.ba</span>
+                  </div>
                 </div>
-                <div className="flex items-center space-x-3 text-gray-300">
-                  <MapPinIcon className="w-5 h-5 text-orange-300" />
-                  <span className="font-medium">Tuzla, Bosna i Hercegovina</span>
-                </div>
-              </div>
-
-              {/* Social Links */}
-              <div className="flex space-x-4">
-                {[
-                  { 
-                    name: 'Viber', 
-                    href: 'viber://chat?number=38761186200', 
-                    icon: FaViber,
-                    color: 'bg-purple-600 hover:bg-purple-700 text-white' 
-                  },
-                  { 
-                    name: 'Facebook', 
-                    href: 'https://www.facebook.com/ELLETravel', 
-                    icon: FaFacebook,
-                    color: 'bg-blue-600 hover:bg-blue-700 text-white' 
-                  },
-                  { 
-                    name: 'Instagram', 
-                    href: 'https://www.instagram.com/elle_travel_tuzla/', 
-                    icon: FaInstagram,
-                    color: 'bg-pink-600 hover:bg-pink-700 text-white' 
-                  }
-                ].map((social) => (
-                  <motion.a
-                    key={social.name}
-                    href={social.href}
-                    className={`${social.color} p-3 rounded-xl transition-all duration-300 hover:scale-110 shadow-lg hover:shadow-xl`}
-                    whileHover={{ scale: 1.1 }}
-                    whileTap={{ scale: 0.95 }}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <span className="sr-only">{social.name}</span>
-                    <social.icon className="w-5 h-5" />
-                  </motion.a>
-                ))}
               </div>
             </motion.div>
 
-            {/* Destinations */}
+            {/* Navigation Links - Center */}
             <motion.div 
               className="space-y-6"
               initial={{ opacity: 0, y: 20 }}
@@ -139,15 +93,15 @@ export function Footer() {
               transition={{ duration: 0.6, delay: 0.1 }}
               viewport={{ once: true }}
             >
-              <h4 className="text-lg font-bold text-white flex items-center">
-                Destinacije
+              <h4 className="text-lg font-bold text-white">
+                Navigacija
               </h4>
               <ul className="space-y-3">
-                {footerLinks.destinations.map((link) => (
+                {footerLinks.company.map((link) => (
                   <li key={link.name}>
                     <Link 
                       href={link.href} 
-                          className="text-gray-300 hover:text-orange-300 transition-colors duration-200 hover:translate-x-1 inline-block"
+                      className="text-gray-300 hover:text-orange-300 transition-colors duration-200 hover:translate-x-1 inline-block"
                     >
                       {link.name}
                     </Link>
@@ -156,7 +110,7 @@ export function Footer() {
               </ul>
             </motion.div>
 
-            {/* Services */}
+            {/* Destinations */}
             <motion.div 
               className="space-y-6"
               initial={{ opacity: 0, y: 20 }}
@@ -164,15 +118,15 @@ export function Footer() {
               transition={{ duration: 0.6, delay: 0.2 }}
               viewport={{ once: true }}
             >
-              <h4 className="text-lg font-bold text-white flex items-center">
-                Usluge
+              <h4 className="text-lg font-bold text-white">
+                Destinacije
               </h4>
               <ul className="space-y-3">
-                {footerLinks.services.map((link) => (
+                {footerLinks.destinations.map((link) => (
                   <li key={link.name}>
                     <Link 
                       href={link.href} 
-                          className="text-gray-300 hover:text-orange-300 transition-colors duration-200 hover:translate-x-1 inline-block"
+                      className="text-gray-300 hover:text-orange-300 transition-colors duration-200 hover:translate-x-1 inline-block"
                     >
                       {link.name}
                     </Link>
@@ -181,7 +135,7 @@ export function Footer() {
               </ul>
             </motion.div>
 
-            {/* Company */}
+            {/* Social & Partners - Right */}
             <motion.div 
               className="space-y-6"
               initial={{ opacity: 0, y: 20 }}
@@ -189,21 +143,63 @@ export function Footer() {
               transition={{ duration: 0.6, delay: 0.3 }}
               viewport={{ once: true }}
             >
-              <h4 className="text-lg font-bold text-white flex items-center">
-                Brzi linkovi
+              <h4 className="text-lg font-bold text-white">
+                Pratite nas
               </h4>
-              <ul className="space-y-3">
-                {footerLinks.company.map((link) => (
-                  <li key={link.name}>
-                    <Link 
-                      href={link.href} 
-                          className="text-gray-300 hover:text-orange-300 transition-colors duration-200 hover:translate-x-1 inline-block"
-                    >
-                      {link.name}
-                    </Link>
-                  </li>
+              
+              {/* Social Links */}
+              <div className="flex space-x-3">
+                {[
+                  { 
+                    name: 'Viber', 
+                    href: 'viber://chat?number=1234567890', 
+                    isSvg: true,
+                    color: 'bg-purple-600 hover:bg-purple-700 text-white' 
+                  },
+                  { 
+                    name: 'Facebook', 
+                    href: 'https://www.facebook.com/', 
+                    icon: FaFacebook,
+                    color: 'bg-blue-600 hover:bg-blue-700 text-white' 
+                  },
+                  { 
+                    name: 'Instagram', 
+                    href: 'https://www.instagram.com/', 
+                    icon: FaInstagram,
+                    color: 'bg-pink-600 hover:bg-pink-700 text-white' 
+                  }
+                ].map((social) => (
+                  <motion.a
+                    key={social.name}
+                    href={social.href}
+                    className={`${social.color} p-3 rounded-xl transition-all duration-300 hover:scale-110 shadow-lg hover:shadow-xl inline-flex items-center justify-center`}
+                    whileHover={{ scale: 1.1 }}
+                    whileTap={{ scale: 0.95 }}
+                    target={social.name === 'Viber' ? undefined : '_blank'}
+                    rel={social.name === 'Viber' ? undefined : 'noopener noreferrer'}
+                  >
+                    <span className="sr-only">{social.name}</span>
+                    {'isSvg' in social && social.isSvg ? (
+                      <Image src="/viber.svg" alt="" width={20} height={20} className="w-5 h-5" />
+                    ) : 'icon' in social && social.icon ? (
+                      <social.icon className="w-5 h-5" />
+                    ) : null}
+                  </motion.a>
                 ))}
-              </ul>
+              </div>
+
+              {/* Google Maps Link */}
+              <div className="pt-4">
+                <a 
+                  href="https://maps.google.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center text-gray-300 hover:text-orange-300 transition-colors duration-200"
+                >
+                  <MapPinIcon className="w-4 h-4 mr-2" />
+                  Lokacija na mapi
+                </a>
+              </div>
             </motion.div>
           </div>
         </div>
@@ -211,7 +207,7 @@ export function Footer() {
         {/* Bottom Bar */}
         <div className="border-t border-white/10">
           <div className="container mx-auto px-4 py-8">
-            <div className="flex flex-col md:flex-row items-center justify-between space-y-4 md:space-y-0">
+            <div className="flex flex-col md:flex-row items-center justify-between space-y-4 md:space-y-0 text-center md:text-left">
               <motion.div 
                 className="text-gray-400 text-sm"
                 initial={{ opacity: 0 }}
@@ -219,7 +215,7 @@ export function Footer() {
                 transition={{ duration: 0.6 }}
                 viewport={{ once: true }}
               >
-                © 2025 Elle Travel Tuzla. Sva prava zadržana.
+                © 2026 Demo Travel. Sva prava zadržana.
               </motion.div>
               
               <motion.div 

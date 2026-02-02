@@ -10,7 +10,7 @@ const legalDocuments = [
   {
     id: 'terms',
     title: 'Uslovi korištenja',
-    description: 'Opšti uslovi korištenja web stranice i usluga Elle Travel',
+    description: 'Opšti uslovi korištenja web stranice i usluga Demo Travel',
     href: '/uslovi-koriscenja',
     icon: DocumentTextIcon,
     color: 'text-blue-600',
@@ -61,7 +61,7 @@ export default function PravneInformacijePage() {
               </Button>
             </div>
             <h1 className="text-2xl font-bold font-serif bg-gradient-to-r from-orange-600 to-amber-600 bg-clip-text text-transparent">
-              ELLE Travel
+              Demo Travel
             </h1>
           </div>
         </div>
@@ -144,9 +144,9 @@ export default function PravneInformacijePage() {
                 Kontaktirajte nas
               </h3>
               <div className="space-y-3 text-gray-600">
-                <p><strong>Telefon:</strong> +387 61 186 200</p>
-                <p><strong>Email:</strong> info@elletravel.ba</p>
-                <p><strong>Adresa:</strong> Tuzla, Bosna i Hercegovina</p>
+                <p><strong>Telefon:</strong> +387 61 234 567</p>
+                <p><strong>Email:</strong> info@demotravel.ba</p>
+                <p><strong>Adresa:</strong> Bosna i Hercegovina</p>
               </div>
             </div>
             <div className="text-center">

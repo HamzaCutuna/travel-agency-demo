@@ -107,7 +107,7 @@ export default function AdminDashboard() {
         <div className="container flex h-16 items-center justify-between">
           <div className="flex items-center space-x-4">
             <h1 className="text-xl font-bold">Admin Panel</h1>
-            <Badge variant="secondary">Elle Travel</Badge>
+            <Badge variant="secondary">Demo Travel</Badge>
           </div>
           <div className="flex items-center space-x-4">
             <span className="text-sm text-muted-foreground">

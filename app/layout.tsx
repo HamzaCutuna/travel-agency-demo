@@ -48,8 +48,8 @@ const inter = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Elle Travel Tuzla - Turistička Agencija",
-  description: "Pronađite idealno putovanje za sebe. Istanbul, višednevna putovanja, jednodnevni izleti i mnogo više.",
+  title: "Demo Travel - Turistička Agencija",
+  description: "Demo projekat. Pronađite idealno putovanje — višednevna putovanja, jednodnevni izleti i više.",
 };
 
 export default function RootLayout({

@@ -2,7 +2,6 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
 import { useAuth } from '@/lib/auth-context';
 import { usePathname } from 'next/navigation';
 import { motion } from 'framer-motion';
@@ -53,7 +52,7 @@ export function Navigation() {
     <motion.header 
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled 
-          ? 'bg-white shadow-lg border-b border-gray-200' 
+          ? 'bg-white/80 backdrop-blur-md shadow-lg border-b border-gray-200/50' 
           : 'bg-transparent'
       }`}
       initial={{ y: -100 }}
@@ -72,7 +71,7 @@ export function Navigation() {
               
               <div>
                 <h1 className="text-2xl font-bold bg-gradient-to-r from-orange-600 to-amber-600 bg-clip-text text-transparent font-serif">
-                  ELLE Travel
+                  Demo Travel
                 </h1>
               </div>
             </Link>
@@ -102,8 +101,27 @@ export function Navigation() {
             ))}
           </nav>
 
-          {/* Right side - Auth & Mobile Menu */}
+          {/* Right side - Contact & Auth & Mobile Menu */}
           <div className="flex items-center space-x-4">
+            {/* Contact Icons - Hidden on mobile */}
+            <motion.div
+              initial={{ opacity: 0, x: 20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.6, delay: 0.4 }}
+              className="hidden lg:flex items-center space-x-3"
+            >
+              <a 
+                href="tel:+1234567890"
+                className={`p-2 rounded-lg transition-all duration-200 hover:scale-110 ${
+                  isScrolled 
+                    ? 'bg-orange-50 text-orange-600 hover:bg-orange-100' 
+                    : 'bg-white/10 text-white hover:bg-white/20'
+                }`}
+                aria-label="Pozovi"
+              >
+                <PhoneIcon className="w-4 h-4" />
+              </a>
+            </motion.div>
             {/* Auth - Hidden on mobile */}
             <motion.div
               initial={{ opacity: 0, x: 20 }}

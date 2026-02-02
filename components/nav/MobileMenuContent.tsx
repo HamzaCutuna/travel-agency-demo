@@ -39,7 +39,7 @@ export function MobileMenuContent({ onClose }: MobileMenuContentProps) {
       {/* Header */}
       <div className="flex items-center p-6 border-b border-gray-200 dark:border-neutral-700">
         <span className="text-xl font-bold font-serif bg-gradient-to-r from-orange-600 to-amber-600 bg-clip-text text-transparent">
-          ELLE Travel
+          Demo Travel
         </span>
       </div>
 
@@ -133,7 +133,7 @@ export function MobileMenuContent({ onClose }: MobileMenuContentProps) {
                 className="rounded-full w-12 h-12 p-0 hover:bg-blue-50 hover:text-blue-600"
                 asChild
               >
-                <Link href="https://www.facebook.com/ELLETravel" target="_blank" rel="noopener noreferrer">
+                <Link href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">
                   <Facebook className="w-5 h-5" />
                 </Link>
               </Button>
@@ -143,7 +143,7 @@ export function MobileMenuContent({ onClose }: MobileMenuContentProps) {
                 className="rounded-full w-12 h-12 p-0 hover:bg-pink-50 hover:text-pink-600"
                 asChild
               >
-                <Link href="https://www.instagram.com/elle_travel_tuzla/" target="_blank" rel="noopener noreferrer">
+                <Link href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">
                   <Instagram className="w-5 h-5" />
                 </Link>
               </Button>

@@ -3,28 +3,39 @@
 import { motion } from 'framer-motion';
 import { Card, CardContent } from '@/components/ui/card';
 import { StarIcon, ChatBubbleLeftRightIcon } from '@heroicons/react/24/solid';
+import Image from 'next/image';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 
 const testimonials = [
   {
     id: 1,
-    name: 'Nataša Stanković',
+    name: 'Ana K.',
     rating: 5,
-    text: 'Moje putovanje u Istanbul bilo je jedno od najljepših iskustava do sada zahvaljujući besprijekorno ispaniranom i organizovanom putovanju agencije Elle Travel.',
+    text: 'Odlično organizovano putovanje. Sve je bilo na vrijeme, smještaj prekrasan, a destinacija je ispunila sva očekivanja. Preporučujem svima koji žele bezbrižan odmor.',
     destination: 'Istanbul',
+    source: 'Google',
+    avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&h=150&fit=crop',
+    date: '15.01.2025'
   },
   {
     id: 2,
-    name: 'Selvera Milinkic',
+    name: 'Marko P.',
     rating: 5,
-    text: 'Tople preporuke za agenciju čija mi je reklama " iskočila" i koju nisam prije poznavala. Ispunili su sva moja očekivanja. Putovati ćemo još zajedno.',
-    destination: 'Ayvalik',
+    text: 'Profesionalna agencija, brza komunikacija i savršeno planirano putovanje. Već planiram sljedeću turu sa njima.',
+    destination: 'Pariz',
+    source: 'Facebook',
+    avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop',
+    date: '08.01.2025'
   },
   {
     id: 3,
-    name: 'Alma Murselović',
+    name: 'Jelena S.',
     rating: 5,
-    text: 'Prije svega sve pohvale za agenciju koja nam je obezbijedila predivan smještaj i sve obilaske. Poslije svakog putovanja vratimo se bogatiji za nove uspomene, poznanstva i jos mnogo lijepoga što nam napuni baterije za dalje.',
-    destination: 'Toskana',
+    text: 'Prekrasno iskustvo od početka do kraja. Smještaj, transport i program — sve na najvišem nivou. Hvala na nezaboravnim uspomenama.',
+    destination: 'Dubrovnik',
+    source: 'Google',
+    avatar: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150&h=150&fit=crop',
+    date: '22.12.2024'
   }
 ];
 
@@ -54,7 +65,7 @@ export function Testimonials() {
           </h2>
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
             Uvijek nas veseli kada čujemo pozitivne povratne informacije od naših putnika. 
-            Evo šta kažu o svojim iskustvima sa Elle Travel.
+            Evo šta kažu o svojim iskustvima.
           </p>
         </motion.div>
 
@@ -68,41 +79,41 @@ export function Testimonials() {
               transition={{ duration: 0.6, delay: index * 0.1 }}
               viewport={{ once: true }}
             >
-              <Card className="h-full bg-white/80 backdrop-blur-sm border-0 shadow-lg hover:shadow-xl transition-all duration-300 group flex flex-col">
+              <Card className="h-full bg-white/90 backdrop-blur-sm border-0 shadow-lg hover:shadow-xl transition-all duration-300 group flex flex-col">
                 <CardContent className="p-6 flex flex-col flex-grow">
-                  {/* Quote Icon */}
-                  <div className="flex justify-center mb-4 flex-shrink-0">
-                    <div className="p-2 bg-gradient-to-r from-orange-500 to-amber-500 rounded-full">
-                      <ChatBubbleLeftRightIcon className="w-6 h-6 text-white" />
+                  {/* User Info Header */}
+                  <div className="flex items-center space-x-4 mb-4 flex-shrink-0">
+                    <Avatar className="w-12 h-12">
+                      <AvatarImage src={testimonial.avatar} alt={testimonial.name} />
+                      <AvatarFallback className="bg-gradient-to-r from-orange-500 to-amber-500 text-white font-semibold">
+                        {testimonial.name.split(' ').map(n => n[0]).join('')}
+                      </AvatarFallback>
+                    </Avatar>
+                    <div className="flex-1">
+                      <div className="font-semibold text-gray-800">{testimonial.name}</div>
+                      <div className="text-sm text-gray-500">{testimonial.source} • {testimonial.date}</div>
                     </div>
                   </div>
 
                   {/* Rating */}
-                  <div className="flex justify-center mb-4 flex-shrink-0">
+                  <div className="flex items-center mb-4 flex-shrink-0">
                     {[...Array(testimonial.rating)].map((_, i) => (
-                      <StarIcon key={i} className="w-5 h-5 text-yellow-400 fill-current" />
+                      <StarIcon key={i} className="w-5 h-5 text-orange-400 fill-current" />
                     ))}
                   </div>
 
                   {/* Testimonial Text */}
-                  <p className="text-gray-600 text-center mb-6 leading-relaxed italic flex-grow">
+                  <p className="text-gray-600 mb-6 leading-relaxed italic flex-grow">
                     &ldquo;{testimonial.text}&rdquo;
                   </p>
 
                   {/* Bottom Section - Fixed Height */}
-                  <div className="mt-auto space-y-4">
+                  <div className="mt-auto space-y-3">
                     {/* Destination Badge */}
                     <div className="text-center">
                       <span className="inline-block px-3 py-1 bg-gradient-to-r from-orange-100 to-amber-100 text-orange-700 rounded-full text-sm font-medium">
                         {testimonial.destination}
                       </span>
-                    </div>
-
-                    {/* Customer Info */}
-                    <div className="text-center">
-                      <div className="font-semibold text-gray-800">
-                        {testimonial.name}
-                      </div>
                     </div>
                   </div>
                 </CardContent>

@@ -22,7 +22,7 @@ import { Footer } from '@/components/footer';
 const faqData = [
   {
     question: "Kako mogu rezervisati putovanje?",
-    answer: "Možete rezervisati putovanje pozivom na +387 61 186 200, emailom na info@elletravel.ba ili posjetom našoj poslovnici u Tuzli. Naš tim će vam pomoći da odaberete najbolju opciju za vaše potrebe."
+    answer: "Možete rezervisati putovanje pozivom na +387 61 234 567, emailom na info@demotravel.ba ili posjetom našoj poslovnici. Naš tim će vam pomoći da odaberete najbolju opciju za vaše potrebe."
   },
   {
     question: "Mogu li platiti putovanje na rate?",
@@ -277,8 +277,7 @@ export default function ContactPage() {
                       <div>
                         <h3 className="font-semibold text-gray-800 mb-1">Adresa</h3>
                         <p className="text-gray-600">
-                          Turalibegova 22, Tuzla Grad 75000,<br />
-                          Bosna i Hercegovina<br />
+                          Bosna i Hercegovina
                         </p>
                       </div>
                     </div>
@@ -290,8 +289,8 @@ export default function ContactPage() {
                       <div>
                         <h3 className="font-semibold text-gray-800 mb-1">Telefon</h3>
                         <p className="text-gray-600">
-                          <a href="tel:+38761186200" className="hover:text-orange-600 transition-colors">
-                            +387 61 186 200
+                          <a href="tel:+38761234567" className="hover:text-orange-600 transition-colors">
+                            +387 61 234 567
                           </a>
                         </p>
                       </div>
@@ -304,8 +303,8 @@ export default function ContactPage() {
                       <div>
                         <h3 className="font-semibold text-gray-800 mb-1">Email</h3>
                         <p className="text-gray-600">
-                          <a href="mailto:info@elletravel.ba" className="hover:text-orange-600 transition-colors">
-                            info@elletravel.ba
+                          <a href="mailto:info@demotravel.ba" className="hover:text-orange-600 transition-colors">
+                            info@demotravel.ba
                           </a>
                         </p>
                       </div>
@@ -357,13 +356,13 @@ export default function ContactPage() {
                 Pronađite nas
               </h2>
               <p className="text-xl text-gray-600">
-                Naša poslovnica se nalazi u centru Tuzle
+                Naša poslovnica — demo lokacija
               </p>
             </div>
             
             <div className="relative rounded-2xl overflow-hidden shadow-xl">
               <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1843.1752046568224!2d18.676616369753056!3d44.53737845412221!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x475ead2303bc2929%3A0x83e48139889fcbb!2sElle%20Travel!5e1!3m2!1sbs!2sba!4v1760648177084!5m2!1sbs!2sba"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2944379.469347558!2d15.03814747708041!3d43.889591112989926!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x134ba215c737a9d7%3A0x6df7e20343b7e90c!2sBosna%20i%20Hercegovina!5e0!3m2!1sbs!2sba!4v1770049833132!5m2!1sbs!2sba"
                 width="100%"
                 height="400"
                 style={{ border: 0 }}

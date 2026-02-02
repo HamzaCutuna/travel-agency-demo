@@ -24,7 +24,7 @@ export default function HomePage() {
         
         {/* CTA Section */}
         <motion.section 
-          className="pt-28 pb-24 bg-gradient-to-b from-amber-50 to-amber-100 relative overflow-hidden shadow-[0_-4px_24px_rgba(0,0,0,0.03)]"
+          className="pt-32 pb-28 bg-gradient-to-b from-orange-50/30 via-amber-50/20 to-white relative overflow-hidden"
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           transition={{ duration: 0.8 }}
@@ -67,12 +67,12 @@ export default function HomePage() {
                   Kontaktiraj nas
                 </motion.a>
                 <motion.a
-                  href="tel:+38761186200"
+                  href="tel:+38761234567"
                   className="inline-flex items-center justify-center px-8 py-4 bg-white text-gray-700 font-semibold rounded-xl border border-gray-200 hover:bg-gray-50 transition-all duration-300 shadow-lg hover:shadow-xl"
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                 >
-                  Pozovi: +387 61 186 200
+                  Pozovi: +387 61 234 567
                 </motion.a>
               </div>
             </motion.div>

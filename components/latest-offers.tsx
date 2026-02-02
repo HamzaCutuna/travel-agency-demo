@@ -22,7 +22,8 @@ const latestOffers = [
     nights: 4,
     image: '/images/offers/istanbul.jpg',
     href: '/putovanja/istanbul',
-    featured: true
+    featured: true,
+    badge: 'Preporučeno',
   },
   {
     id: '2',
@@ -33,7 +34,8 @@ const latestOffers = [
     nights: 1,
     image: '/images/offers/budimpesta.jpg',
     href: '/putovanja/budimpesta',
-    featured: true
+    featured: false,
+    badge: 'Last Minute',
   },
   {
     id: '3',
@@ -44,7 +46,8 @@ const latestOffers = [
     nights: 3,
     image: '/images/offers/transilvanija.jpg',
     href: '/putovanja/transilvanija',
-    featured: false
+    featured: false,
+    badge: 'Novo',
   },
   {
     id: '4',
@@ -55,7 +58,8 @@ const latestOffers = [
     nights: 0,
     image: '/images/offers/graz.jpg',
     href: '/putovanja/graz',
-    featured: false
+    featured: false,
+    badge: null,
   }
 ];
 
@@ -98,8 +102,13 @@ export function LatestOffers() {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: index * 0.1 }}
               viewport={{ once: true }}
+              className={offer.featured ? 'md:col-span-2 lg:col-span-1' : ''}
             >
-              <Card className="group hover:shadow-2xl transition-all duration-300 border-0 bg-white/80 backdrop-blur-sm overflow-hidden h-full flex flex-col p-0">
+              <Card className={`group hover:shadow-2xl transition-all duration-300 border-0 backdrop-blur-sm overflow-hidden h-full flex flex-col p-0 ${
+                offer.featured 
+                  ? 'bg-gradient-to-br from-orange-50/50 to-amber-50/50 shadow-lg' 
+                  : 'bg-white/80'
+              }`}>
                 <div className="relative h-48 overflow-hidden">
                   <Image
                     src={offer.image}
@@ -116,7 +125,7 @@ export function LatestOffers() {
                       <span>Jednodnevni izlet</span>
                     ) : offer.days && offer.nights ? (
                       <span>
-                        {offer.days} {offer.days === 1 ? 'dan' : 'dana'} - {offer.nights} {offer.nights === 1 ? 'noćenje' : 'noćenja'}
+                        {offer.days} {offer.days === 1 ? 'dan' : 'dana'} / {offer.nights} {offer.nights === 1 ? 'noćenje' : 'noćenja'}
                       </span>
                     ) : offer.nights ? (
                       <span>
@@ -125,10 +134,16 @@ export function LatestOffers() {
                     ) : null}
                   </Badge>
                   
-                  {/* Featured Badge - Top Right */}
-                  {offer.featured && (
-                    <Badge className="absolute top-4 right-4 bg-gradient-to-r from-orange-500 to-amber-500 text-white border-0">
-                      Preporučeno
+                  {/* Badge - Top Right */}
+                  {offer.badge && (
+                    <Badge className={`absolute top-4 right-4 text-white border-0 ${
+                      offer.badge === 'Preporučeno' 
+                        ? 'bg-gradient-to-r from-orange-500 to-amber-500' 
+                        : offer.badge === 'Last Minute'
+                        ? 'bg-gradient-to-r from-red-500 to-pink-500'
+                        : 'bg-gradient-to-r from-green-500 to-emerald-500'
+                    }`}>
+                      {offer.badge}
                     </Badge>
                   )}
                   
@@ -146,7 +161,7 @@ export function LatestOffers() {
                 <CardContent className="pt-0 flex-grow flex flex-col px-6 pb-6">
                   <div className="mb-4 flex-shrink-0">
                     <div className="text-2xl font-bold text-orange-600 mb-2">
-                      {offer.price.toFixed(2)} BAM
+                      {offer.price.toFixed(0)} KM
                     </div>
                   </div>
                   
